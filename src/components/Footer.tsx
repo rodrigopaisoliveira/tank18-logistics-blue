@@ -3,6 +3,19 @@ import { Phone, Mail, MapPin, Facebook, Instagram } from "lucide-react";
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
+  // O site usa HashRouter: um href="#secao" seria lido como rota e daria 404.
+  // Por isso fazemos scroll direto para a secção, como no Header.
+  const scrollToSection = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const quickLinks = [
+    { id: "home", label: "Home" },
+    { id: "services", label: "Serviços" },
+    { id: "about", label: "Sobre Nós" },
+    { id: "contact", label: "Contacto" },
+  ];
+
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className="container mx-auto px-4 py-12">
@@ -24,38 +37,17 @@ const Footer = () => {
           <div>
             <h4 className="text-lg font-semibold mb-4">Links Rápidos</h4>
             <ul className="space-y-2 text-sm">
-              <li>
-                <a 
-                  href="#home" 
-                  className="text-primary-foreground/80 hover:text-primary-foreground transition-colors"
-                >
-                  Home
-                </a>
-              </li>
-              <li>
-                <a 
-                  href="#services" 
-                  className="text-primary-foreground/80 hover:text-primary-foreground transition-colors"
-                >
-                  Serviços
-                </a>
-              </li>
-              <li>
-                <a 
-                  href="#about" 
-                  className="text-primary-foreground/80 hover:text-primary-foreground transition-colors"
-                >
-                  Sobre Nós
-                </a>
-              </li>
-              <li>
-                <a 
-                  href="#contact" 
-                  className="text-primary-foreground/80 hover:text-primary-foreground transition-colors"
-                >
-                  Contacto
-                </a>
-              </li>
+              {quickLinks.map(({ id, label }) => (
+                <li key={id}>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection(id)}
+                    className="text-primary-foreground/80 hover:text-primary-foreground transition-colors"
+                  >
+                    {label}
+                  </button>
+                </li>
+              ))}
             </ul>
           </div>
 
