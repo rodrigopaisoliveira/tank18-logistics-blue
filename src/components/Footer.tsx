@@ -1,4 +1,4 @@
-import { Phone, Mail, MapPin, Facebook, Instagram } from "lucide-react";
+import { Phone, Mail, MapPin } from "lucide-react";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -54,7 +54,7 @@ const Footer = () => {
           {/* Contact Info */}
           <div>
             <h4 className="text-lg font-semibold mb-4">Contacto</h4>
-            <ul className="space-y-3 text-sm mb-6">
+            <ul className="space-y-3 text-sm">
               <li className="flex items-start space-x-3">
                 <MapPin className="w-4 h-4 mt-1 flex-shrink-0" />
                 <a
@@ -89,29 +89,6 @@ const Footer = () => {
                 </a>
               </li>
             </ul>
-
-            {/* Social Media */}
-            <div className="flex items-center space-x-4 mt-4 md:justify-start justify-center">
-              <a
-                href="https://www.facebook.com/TRANSPORTESCGL/" // substitui pelo link real se for diferente
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="text-primary-foreground/80 hover:text-primary-foreground transition-colors"
-              >
-                <Facebook className="w-5 h-5" />
-              </a>
-
-              <a
-                href="https://www.instagram.com/cglgroup.pt/" // substitui pelo link real se for diferente
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="text-primary-foreground/80 hover:text-primary-foreground transition-colors"
-              >
-                <Instagram className="w-5 h-5" />
-              </a>
-            </div>
           </div>
         </div>
 
